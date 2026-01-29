@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Replicode</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f8;
+    transition:0.3s;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:18px 40px;
+    background:#6b7280;
+    color:white;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Right side container */
+.nav-right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+}
+
+/* THEME BUTTON */
+#themeToggle{
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+/* Nav links now BELOW toggle */
+.nav-links{
+    display:flex;
+    gap:18px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    text-decoration:underline;
+}
+
+/* HERO SECTION */
+.hero{
+    text-align:center;
+    padding:70px 20px 50px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+    color:#555;
+    margin-bottom:25px;
+}
+
+/* BUTTONS */
+.hero-buttons a{
+    text-decoration:none;
+    margin:0 10px;
+}
+
+.hero-buttons button{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+/* ✅ GitHub Button now GREY */
+.github-btn{
+    background:#6b7280;
+    color:white;
+}
+
+.github-btn:hover{
+    background:#4b5563;
+}
+
+/* Learn More Button */
+.learn-btn{
+    background:#3b82f6;
+    color:white;
+}
+
+.learn-btn:hover{
+    background:#2563eb;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:260px;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 6px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card span{
+    font-size:40px;
+}
+
+.card h3{
+    margin:15px 0 10px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:15px;
+    background:#e5e7eb;
+    font-size:13px;
+}
+
+/* 🌙 DARK MODE */
+.dark body{
+    background:#0b1120;
+    color:white;
+}
+
+.dark .navbar{
+    background:#374151;
+}
+
+.dark .hero p,
+.dark .card p{
+    color:#cbd5e1;
+}
+
+.dark .card{
+    background:#1e293b;
+    box-shadow:0 6px 12px rgba(0,0,0,0.4);
+}
+
+.dark footer{
+    background:#0f172a;
+    color:#cbd5e1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Replicode</div>
+
+    <!-- Right Side -->
+    <div class="nav-right">
+        <button id="themeToggle">🌙</button>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Build. Learn. Replicate</h1>
+    <p>Practice coding by building real projects</p>
+
+    <div class="hero-buttons">
+        <a href="https://github.com/vaddemallikarjuna24/Binary-Brains.git" target="_blank">
+            <button class="github-btn">View on GitHub</button>
+        </a>
+
+        <a href="#learn">
+            <button class="learn-btn">Learn More</button>
+        </a>
+    </div>
+</div>
+
+<div class="cards" id="learn">
+    <div class="card">
+        <span>💡</span>
+        <h3>Learn by Coding</h3>
+        <p>When code fails, use it as a learning opportunity to understand why, which strengthens debugging skills.</p>
+    </div>
+
+    <div class="card">
+        <span>🖥️</span>
+        <h3>Project Examples</h3>
+        <p>Emergency alert option to notify family members.</p>
+    </div>
+
+    <div class="card">
+        <span>⚙️</span>
+        <h3>Easy to Replicate</h3>
+        <p>One-click SOS button for quick help request.</p>
+    </div>
+</div>
+
+<footer>
+    © 2026 Replicode | Home • Features • Contact
+</footer>
+
+<script>
+const toggleBtn = document.getElementById("themeToggle");
+
+toggleBtn.addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
+
+    if(document.documentElement.classList.contains("dark")){
+        toggleBtn.textContent = "☀️";
+    } else {
+        toggleBtn.textContent = "🌙";
+    }
+});
+</script>
+
+</body>
+</html>
